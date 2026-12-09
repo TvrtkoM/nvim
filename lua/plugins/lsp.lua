@@ -73,6 +73,9 @@ return {
     local vtsls_filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" }
     local vtsls_settings = {
       typescript = {
+        -- "auto" stops offering imports from packages not yet imported anywhere
+        -- once package.json has too many such deps; "on" always offers them.
+        preferences = { includePackageJsonAutoImports = "on" },
         inlayHints = {
           parameterNames = { enabled = "literals" },
           variableTypes = { enabled = true },
